@@ -2,34 +2,28 @@
 
 ## Overview
 
-An embedded-systems project concept for observing engine RPM, vibration, and temperature indicators to help identify abnormal operating behaviour and support early fault detection.
+An embedded-systems project scope for observing engine RPM, vibration, and temperature indicators to help identify abnormal operating behaviour.
 
-## Intended objectives
+## Objectives
 
-- Monitor selected engine operating parameters.
-- Observe changes in RPM, vibration, and temperature.
-- Identify readings that may indicate abnormal operation.
-- Present diagnostic information for further inspection.
+- Process illustrative RPM, temperature, and vibration readings.
+- Flag readings that cross configurable example limits.
+- Provide a starting point for future embedded sensor integration and diagnostics.
 
-## Proposed system flow
+## Repository resources
 
-1. Acquire signals from suitable automotive sensors.
-2. Condition and process sensor readings using an embedded controller.
-3. Compare measurements with defined limits or expected behaviour.
-4. Display status or generate an alert when an abnormal condition is detected.
+- [System architecture](docs/architecture.md)
+- [Conceptual wiring/block diagram](docs/wiring-block-diagram.md)
+- [Python starter simulation](simulation/vehicle_diagnostics.py)
 
-## Engineering areas
+## Run
 
-Embedded C/C++, automotive electronics, sensor interfacing, instrumentation, and basic diagnostics.
+```bash
+python simulation/vehicle_diagnostics.py
+```
 
-## Implementation status
+The script uses synthetic values and simple threshold rules. It is not connected to a vehicle, ECU, OBD interface, or physical sensor and is not a safety-related diagnostic system.
 
-**Documentation / project scope only.** No vehicle integration, validated fault-detection capability, safety certification, or tested prototype is claimed. Add hardware details, firmware, test setup, and verified results only when available.
+## Status and safety
 
-## Future documentation
-
-- Target platform and operating parameters
-- Sensor selection and signal conditioning
-- Embedded architecture and firmware
-- Diagnostic logic and alert handling
-- Bench-test procedure and results
+**Documentation plus educational software starter.** No vehicle integration, validated fault detection, automotive qualification, or safety certification is claimed. Future vehicle interfaces must be designed for the specific vehicle electrical environment and must not interfere with safety-critical systems.
