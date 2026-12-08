@@ -55,7 +55,7 @@ projects/
 
 ## Run the starter simulations
 
-Requires Python 3. No third-party packages are needed.
+Requires Python 3.9 or newer. No third-party packages are needed.
 
 ```bash
 python projects/energy-efficient-appliance-monitoring/simulation/energy_monitor.py
