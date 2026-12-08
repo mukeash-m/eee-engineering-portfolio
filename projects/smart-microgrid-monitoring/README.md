@@ -2,34 +2,28 @@
 
 ## Overview
 
-A microgrid-monitoring project concept focused on tracking solar generation, battery condition, and load demand to support energy visibility and informed energy management.
+A microgrid-monitoring project scope for tracking solar generation, battery condition, and load demand to support energy visibility and energy-management studies.
 
-## Intended objectives
+## Objectives
 
-- Monitor solar power generation.
-- Track relevant battery operating parameters.
-- Observe load demand and energy usage.
-- Bring key measurements together for monitoring and analysis.
+- Monitor illustrative solar generation and load demand.
+- Represent battery state of charge (SOC) in a simplified energy-balance model.
+- Identify when generation and available battery discharge cannot meet the load.
 
-## Proposed system flow
+## Repository resources
 
-1. Collect generation, storage, and load measurements.
-2. Process measurements and maintain time-based records.
-3. Display system status and energy-flow information.
-4. Explore energy-management decisions using the monitored data.
+- [System architecture](docs/architecture.md)
+- [Conceptual wiring/block diagram](docs/wiring-block-diagram.md)
+- [Python starter simulation](simulation/microgrid_sim.py)
 
-## Engineering areas
+## Run
 
-Renewable energy systems, power systems, battery monitoring, embedded measurement, and energy management.
+```bash
+python simulation/microgrid_sim.py
+```
 
-## Implementation status
+The script is a simplified time-step energy-balance example using synthetic values. It is not a validated microgrid controller, battery model, or grid-interconnection study.
 
-**Documentation / project scope only.** This page does not claim a working microgrid, a tested controller, real-time deployment, or quantified efficiency improvement. Add the actual system architecture, components, code, and measured results only when verified.
+## Status and safety
 
-## Future documentation
-
-- Microgrid architecture and ratings
-- Solar, battery, and load measurement approach
-- Communication and monitoring design
-- Energy-management logic
-- Simulation or hardware test results
+**Documentation plus educational software starter.** No physical microgrid, inverter control, protection coordination, battery management system, or grid connection is claimed. Real systems require detailed electrical design, protection, equipment specifications, and applicable standards review.
