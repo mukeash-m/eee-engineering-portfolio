@@ -2,34 +2,28 @@
 
 ## Overview
 
-A motor-monitoring project concept that considers voltage, current, temperature, and vibration information to help identify abnormal operating conditions.
+A motor condition-monitoring project scope using voltage, current, temperature, and vibration indicators to help flag abnormal operating conditions.
 
-## Intended objectives
+## Objectives
 
-- Observe key electrical and operating parameters of a motor.
-- Identify conditions such as overload and overheating.
-- Examine vibration or other indicators of abnormal operation.
-- Support condition monitoring and maintenance decisions.
+- Observe key electrical and operating parameters.
+- Flag illustrative overload, overheating, and vibration conditions.
+- Establish a foundation for future trend analysis and maintenance planning.
 
-## Proposed system flow
+## Repository resources
 
-1. Acquire relevant motor operating measurements.
-2. Check readings against defined operating limits or baseline behaviour.
-3. Identify and flag abnormal conditions for review.
-4. Present readings and alerts through a monitoring interface.
+- [System architecture](docs/architecture.md)
+- [Conceptual wiring/block diagram](docs/wiring-block-diagram.md)
+- [Python starter simulation](simulation/motor_monitor.py)
 
-## Engineering areas
+## Run
 
-Electrical machines, sensors and instrumentation, embedded systems, signal processing, and condition monitoring.
+```bash
+python simulation/motor_monitor.py
+```
 
-## Implementation status
+The script processes synthetic readings against configurable example limits. It is rule-based demonstration code, not a predictive-maintenance model and not validated for a real motor.
 
-**Documentation / project scope only.** No completed monitoring unit, predictive model, diagnostic accuracy, or test result is claimed here. Add actual sensor specifications, motor details, firmware, algorithms, and validation results only when available.
+## Status and safety
 
-## Future documentation
-
-- Motor rating and operating conditions
-- Sensor selection and measurement ranges
-- Circuit and data acquisition design
-- Threshold or anomaly-detection method
-- Test cases and validation results
+**Documentation plus educational software starter.** No motor test bench, physical sensor installation, diagnostic accuracy, or predictive model is claimed. Sensors and interfaces must be selected for the motor rating and installed with suitable isolation and protection. Never wire a live motor circuit to a microcontroller directly.
