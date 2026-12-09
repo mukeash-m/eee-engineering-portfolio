@@ -34,6 +34,19 @@ Appliance-level electricity use can be difficult to track continuously. This con
 - Missing, stale and implausible sample checks.
 - Future comparison of statistical baselines with ML classification.
 
+## Reference-informed technical design
+
+The project presentation now follows a more complete embedded-IoT project structure: sensing → firmware → communication → dashboard → analytics. This adapts the kind of end-to-end system breakdown shown in Rahul G's portfolio, while keeping the application focused on appliance energy use.
+
+**Proposed technical stack (not yet implemented):**
+- **Sensing:** isolated energy-meter module exposing documented voltage, current, active-power and energy readings.
+- **Controller:** ESP32-class board; Embedded C/C++ acquisition and sample validation.
+- **Communication:** Wi-Fi with MQTT telemetry; HTTPS can be used for API requests.
+- **Application:** Python service, time-series storage and a dashboard for live power, cumulative kWh and daily usage.
+- **Analytics:** start with rolling averages and baseline deviations; only evaluate an ML model after collecting and labelling representative appliance data.
+
+**Engineering details to develop:** device identity, timestamp synchronisation, missing/stale sample handling, calibration checks, per-appliance energy aggregation and configurable alert thresholds. ML is a later extension, not a current capability.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/energy_monitor.py)
 
