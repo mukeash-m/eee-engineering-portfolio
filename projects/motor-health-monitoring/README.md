@@ -33,6 +33,19 @@ Electrical loading, temperature rise and mechanical vibration can provide useful
 
 These indicators do not independently prove a fault. Limits depend on motor rating, operating conditions, manufacturer guidance and measured baselines.
 
+## Reference-informed technical design
+
+The project now uses a motor-protection-controller style workflow: acquire electrical and mechanical indicators, calculate condition features, apply transparent decision rules and report an alarm for human review. The design is adapted to a monitoring/predictive-maintenance learning project; it is not presented as a completed protection controller.
+
+**Proposed technical stack (not yet implemented):**
+- **Sensing:** suitably rated isolated voltage/current transducers, a motor-surface temperature sensor and a vibration sensor.
+- **Controller:** STM32-class MCU with conditioned analogue/digital inputs.
+- **Firmware:** Embedded C/C++ sampling, plausibility checks, filtering and feature extraction.
+- **Condition features:** RMS current/voltage, temperature trend/rate of rise and vibration RMS/peak indicators.
+- **Decision/output:** motor-specific baseline and threshold rules, status display/serial logger and timestamped event records; a dashboard is a later extension.
+
+**Engineering details to develop:** sensor calibration, sampling-rate selection, phase-aware measurement where applicable, threshold hysteresis, alarm persistence, fault-event logging and false-alarm evaluation. A relay trip or certified protection function is deliberately outside the current scope.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/motor_monitor.py)
 
