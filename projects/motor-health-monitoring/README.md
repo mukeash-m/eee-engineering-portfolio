@@ -46,6 +46,28 @@ The project now uses a motor-protection-controller style workflow: acquire elect
 
 **Engineering details to develop:** sensor calibration, sampling-rate selection, phase-aware measurement where applicable, threshold hysteresis, alarm persistence, fault-event logging and false-alarm evaluation. A relay trip or certified protection function is deliberately outside the current scope.
 
+## Reference-based design enhancements
+
+This project adapts the motor-monitoring and protection workflow represented by Rahul G's **Motor Protection Controller**: monitor electrical loading and motor condition, detect abnormal patterns, and raise a clear warning. It also borrows the multi-sensor health-indicator approach from the **Bike Health Monitor**, adapted for an industrial motor. It is a monitoring demonstrator, not a protection relay.
+
+### Functional modules
+1. **Electrical acquisition:** measure isolated phase voltage/current using suitably rated transducers; calculate RMS values and estimate loading.
+2. **Thermal acquisition:** sample motor/frame temperature and track both absolute temperature and rate of rise.
+3. **Vibration acquisition:** sample accelerometer data and calculate RMS and peak indicators; frequency-domain analysis is a future extension.
+4. **Signal conditioning:** apply range checks, filtering, sensor-fault detection and timestamping before feature calculation.
+5. **Condition assessment:** compare indicators with motor-specific baseline and configurable warning limits; use hysteresis and persistence to reduce alarm chatter.
+6. **Event reporting:** show Normal / Warning / Sensor Fault states and log timestamp, measured features and triggered rule.
+
+### Example condition flags
+- Overcurrent / abnormal loading.
+- Undervoltage or voltage deviation (phase imbalance only with appropriate multi-phase sensing).
+- High temperature / rapid temperature rise.
+- Elevated vibration RMS or peak.
+- Sensor disconnected, stale or out-of-range.
+
+### Development and verification sequence
+Synthetic signal generation → RMS/filtering unit tests → threshold and hysteresis tests → event-log validation → sensor calibration → supervised bench evaluation against reference instruments. No motor protection trip or real motor test is implemented here.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/motor_monitor.py)
 
