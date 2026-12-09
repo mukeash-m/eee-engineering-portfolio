@@ -47,6 +47,27 @@ The project presentation now follows a more complete embedded-IoT project struct
 
 **Engineering details to develop:** device identity, timestamp synchronisation, missing/stale sample handling, calibration checks, per-appliance energy aggregation and configurable alert thresholds. ML is a later extension, not a current capability.
 
+## Reference-based design enhancements
+
+The relevant ideas from Rahul G's **Air Purification Monitor** and **Smart Water Testing Kit** are the sensor-to-controller-to-dashboard pattern and continuous measurement with clear status indicators. Adapted here to electrical energy measurement; unrelated water/air sensors are not included.
+
+### Functional modules
+1. **Meter interface:** read voltage, current, active power, power factor and cumulative energy from a certified isolated metering module.
+2. **Sampling and quality checks:** timestamp each sample; reject invalid ranges; flag missing, stale or implausible readings.
+3. **Energy calculations:** calculate interval energy from measured power and elapsed time; aggregate appliance-wise Wh/kWh by hour and day.
+4. **Connectivity:** publish device ID, timestamp and measurement fields over MQTT; retain a local buffer if the network is unavailable.
+5. **Dashboard:** show live power, daily energy, historical trends, device online status and configurable high-consumption alerts.
+6. **Analytics extension:** compare usage against a rolling baseline; evaluate ML only after collecting a labelled dataset.
+
+### Example dashboard indicators
+- Live voltage (V), current (A), active power (W) and power factor.
+- Daily and weekly energy (kWh).
+- Peak demand and appliance online/offline status.
+- Data-quality and high-consumption alerts.
+
+### Development and verification sequence
+Meter-data simulator → calculation tests → MQTT message-format test → dashboard with synthetic data → isolated meter integration → calibration against a reference instrument. Only the first software-starter stage is represented in this repository today.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/energy_monitor.py)
 
