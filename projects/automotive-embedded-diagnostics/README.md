@@ -33,6 +33,19 @@ Changes in RPM, temperature and vibration can provide indicators of abnormal sub
 - Timestamped event logging.
 - Strict separation from safety-critical vehicle control.
 
+## Reference-informed technical design
+
+The project now follows a compact vehicle-health-monitoring workflow similar in structure to the bike health-monitoring example in Rahul G's portfolio: capture operating indicators, validate and filter signals, detect out-of-range behaviour, and log diagnostic events.
+
+**Proposed technical stack (not yet implemented):**
+- **Inputs:** RPM pickup, temperature sensor and vibration sensor, or documented read-only vehicle data where available.
+- **Controller:** STM32-class MCU; protected signal-conditioning and input interfaces suitable for the automotive environment.
+- **Firmware:** Embedded C/C++ acquisition, range/plausibility checks, filtering and threshold-based diagnostic flags.
+- **Output:** serial monitor or small display with timestamped event log; Python plotting can be added for offline review.
+- **Vehicle network:** read-only OBD-II/CAN data is a possible future input only after confirming the interface and supported parameters.
+
+**Engineering details to develop:** RPM pulse measurement, sensor scaling, temperature warning thresholds from component documentation, vibration feature extraction, stale-signal detection and diagnostic event history. This remains non-safety-critical monitoring; no ECU control, actuator command or road-tested integration is claimed.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/vehicle_diagnostics.py)
 
