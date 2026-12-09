@@ -33,6 +33,19 @@ A solar-plus-storage microgrid combines generation, battery storage and loads. T
 - Advisory load-priority/charging recommendations.
 - Historical energy-flow and event summaries.
 
+## Reference-informed technical design
+
+The project now emphasises the analytics layer of a microgrid, following the end-to-end monitoring approach illustrated by microgrid analytics projects such as TEVRON: combine generation, storage and load telemetry, calculate energy flows, and present useful operating indicators.
+
+**Proposed technical stack (not yet implemented):**
+- **Data sources:** PV inverter/meter, load meter and documented battery-management-system telemetry.
+- **Interfaces:** Modbus RTU/TCP where supported by the equipment; an optional LoRa link may be considered for remote low-rate sensor nodes after a range and reliability assessment.
+- **Controller/gateway:** industrial controller or STM32-class acquisition node with timestamping and data validation.
+- **Analytics:** Python interval energy balance, SOC operating-window checks, estimated surplus/deficit and historical comparisons.
+- **Dashboard:** PV generation, load demand, battery SOC, import/export (if measured) and energy-flow trends.
+
+**Engineering details to develop:** unit consistency, interval alignment, conversion-loss assumptions, SOC bounds, communication-loss handling and advisory charge/load-priority recommendations. Any real battery or inverter actuation requires a separate engineered control and protection design and is not part of this simulation.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/microgrid_sim.py)
 
