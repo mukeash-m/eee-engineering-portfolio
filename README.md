@@ -29,7 +29,7 @@ Final-year Electrical and Electronics Engineering undergraduate at SASTRA Deemed
 3. **[Intelligent Motor Health Monitoring & Predictive Maintenance](projects/motor-health-monitoring/README.md)** — monitoring concept using voltage, current, temperature and vibration indicators to flag abnormal motor behaviour.
 4. **[Automotive Embedded Diagnostic & Health Monitoring](projects/automotive-embedded-diagnostics/README.md)** — embedded diagnostic concept tracking RPM, vibration and temperature indicators.
 
-Each project folder now includes a reference-informed technical design: candidate hardware/software stack, signal/data flow, processing approach, planned dashboard or diagnostic outputs, engineering considerations, validation plan, conceptual block diagram and a Python starter simulation. The technical stacks are proposed designs, not claims of completed integration.
+Each project folder now includes reference-adapted functional modules, candidate hardware/software stacks, signal/data-flow and processing details, example indicators, a development/validation sequence, conceptual block diagram and Python starter simulation. These are proposed designs, not claims of completed integration.
 
 ## Training
 
