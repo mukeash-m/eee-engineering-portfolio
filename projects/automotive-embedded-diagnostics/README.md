@@ -46,6 +46,28 @@ The project now follows a compact vehicle-health-monitoring workflow similar in 
 
 **Engineering details to develop:** RPM pulse measurement, sensor scaling, temperature warning thresholds from component documentation, vibration feature extraction, stale-signal detection and diagnostic event history. This remains non-safety-critical monitoring; no ECU control, actuator command or road-tested integration is claimed.
 
+## Reference-based design enhancements
+
+This project adapts the multi-sensor condition-monitoring pattern from Rahul G's **Bike Health Monitor** for a non-safety-critical automotive diagnostic demonstrator. It combines operating indicators and diagnostic event logging; it does not claim a production vehicle system or ECU integration.
+
+### Functional modules
+1. **RPM acquisition:** measure pulse frequency from a suitable pickup or consume documented read-only vehicle data; convert pulse rate to RPM using the configured pulses-per-revolution value.
+2. **Temperature acquisition:** read a suitably ranged sensor or documented read-only parameter and check valid operating range.
+3. **Vibration acquisition:** sample an accelerometer and calculate RMS/peak indicators for abnormal vibration screening.
+4. **Embedded processing:** STM32-class firmware candidate with input protection, filtering, timestamping and plausibility checks.
+5. **Diagnostic rules:** apply configurable warning thresholds, rate-of-change checks and persistence to reduce transient false alerts.
+6. **Event log and display:** record event time, input values, diagnostic code and status for technician review.
+
+### Example diagnostic indicators
+- RPM below/above configured operating band.
+- Unexpected RPM fluctuation or rate of change.
+- High temperature or rapid temperature rise.
+- Elevated vibration RMS/peak.
+- Invalid, stale or disconnected sensor input.
+
+### Development and verification sequence
+Synthetic input generation → RPM conversion and threshold tests → filtering and event-log tests → sensor calibration → supervised bench validation. OBD-II/CAN remains a read-only future input option; no actuator control, ECU modification or road testing is claimed.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/vehicle_diagnostics.py)
 
