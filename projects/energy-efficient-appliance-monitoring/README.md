@@ -1,66 +1,49 @@
 # Energy Efficient Electrical Appliances Monitoring Using ML and IoT
 
-<sub>DOMAIN: ENERGY MONITORING · IoT · DATA ANALYSIS</sub>  
-**Project stage: Concept definition + Python starter simulation**
+**Domain:** Electrical measurement · Embedded IoT · Energy analytics  
+**Status:** Concept definition + Python starter simulation
 
-## 1. Problem statement
+## Problem and objective
+Appliance-level electricity use is not always visible. This concept turns electrical measurements into appliance-level energy summaries and usage trends, creating a foundation for energy-awareness and later analytics.
 
-Appliance-level electricity use is not always easy to observe continuously. This project explores a monitoring workflow that records electrical measurements, converts them into understandable energy information, and makes usage patterns easier to review.
+## System operation
+1. A certified isolated energy meter measures voltage, current, power and energy.
+2. An ESP32-class or Arduino-compatible controller reads the meter's documented low-voltage interface.
+3. Embedded C/C++ firmware validates readings, timestamps samples and calculates power/energy summaries.
+4. Wi-Fi transfers records through a proposed MQTT or HTTPS interface to a Python API/data store.
+5. A web dashboard presents live values, daily/weekly trends and configurable high-consumption notifications.
+6. Statistical usage analysis comes first; ML can be evaluated only after a representative labelled dataset exists.
 
-## 2. Proposed system
+## Hardware and software split
+| Layer | Candidate design | Status |
+|---|---|---|
+| Measurement | Certified isolated energy meter | Not selected |
+| Controller | ESP32 / Arduino-class MCU | Candidate |
+| Firmware | Embedded C/C++ | Proposed |
+| Connectivity | Wi-Fi, MQTT / HTTPS | Proposed |
+| Backend | Python API and data storage | Proposed |
+| Dashboard | Power, energy and trend views | Proposed |
+| Analytics | Statistical baselines, later ML | Future work |
 
-A certified, isolated energy-metering unit provides measurement data to a controller. The controller timestamps and transfers readings to a data store. A dashboard can show live or historical consumption summaries. Once a representative dataset is collected, usage-pattern analysis can be evaluated; machine learning is a future extension, not an implemented feature.
+**Data path:** meter → MCU firmware → network → API/storage → dashboard/analytics.
 
-## 3. Functional workflow
+## Planned features
+- Appliance-wise power and energy visibility.
+- Daily and weekly usage summaries.
+- High-consumption alerts.
+- Missing, stale and implausible sample checks.
+- Future comparison of statistical baselines with ML classification.
 
-1. **Measurement:** acquire voltage, current, and power-factor readings from a suitable isolated meter.
-2. **Computation:** estimate active power using (P = V I PF), then accumulate energy over time.
-3. **Communication:** send timestamped readings through a selected communication link.
-4. **Storage and visualisation:** retain readings and present consumption trends.
-5. **Analysis extension:** explore daily/weekly patterns and compare simple baselines before considering an ML model.
+## Repository resources
+- [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/energy_monitor.py)
 
-## 4. Proposed technical elements
-
-| Layer | Candidate / design consideration |
-|---|---|
-| Measurement | Certified isolated energy meter with documented low-voltage interface |
-| Controller | Arduino-class or other suitable microcontroller (to be selected) |
-| Connectivity | Wi-Fi or another supported data link (to be selected) |
-| Data handling | Timestamped readings, validation, missing-sample handling |
-| Analysis | Power/energy calculations; later, usage-pattern analysis |
-| Interface | Consumption summary, trend view, and alert/status indicators |
-
-These are design candidates, not a record of components already assembled or tested.
-
-## 5. Repository resources
-
-- [System architecture](docs/architecture.md)
-- [Conceptual interface diagram](docs/wiring-block-diagram.md)
-- [Python starter simulation](simulation/energy_monitor.py)
-
-## 6. Run the starter simulation
-
+## Run
 ```bash
 python simulation/energy_monitor.py
 ```
+The script uses synthetic values to demonstrate active-power and accumulated-energy calculations. It has no meter, network, backend, dashboard or trained ML connection.
 
-The script uses synthetic readings to demonstrate active-power and accumulated-energy calculations. It is not connected to a meter, sensor, cloud service, or trained ML model.
+## Validation and future work
+Check calculations against hand-worked cases and a reference meter; verify timestamp and missing-data handling; compare energy totals with an independent instrument; collect consented representative data before evaluating analytics. Report uncertainty and dataset limitations.
 
-## 7. Validation plan
-
-- Compare calculated power and energy with a suitable reference meter using a safely isolated test arrangement.
-- Check timestamp continuity, missing readings, and invalid measurement handling.
-- Verify energy accumulation against a hand-calculated test dataset.
-- Collect consented, labelled usage data before evaluating any pattern classifier.
-- Report measurement error and dataset limitations rather than assuming accuracy.
-
-## 8. Current status and limitations
-
-**Available now:** project scope, conceptual architecture, block diagram, and an educational Python simulation.  
-**Not claimed:** physical prototype, real-time IoT connection, cloud dashboard, measured energy savings, collected appliance dataset, or trained ML model.
-
-This repository is not a mains wiring guide. Never connect mains to a microcontroller, breadboard, USB port, or GPIO. Mains-side installation must use a properly rated certified meter and be performed by a qualified person.
-
-## 9. Future development
-
-Select the meter and controller; implement a documented isolated interface; add data logging and dashboard visualisation; then collect a representative dataset and evaluate whether ML adds value over transparent statistical baselines.
+**Not claimed:** assembled hardware, real-time IoT, cloud deployment, measured savings, collected dataset or trained ML model. This is not a mains wiring guide. Never connect mains directly to an MCU, breadboard, USB port or GPIO; use certified isolated equipment and qualified installation.
