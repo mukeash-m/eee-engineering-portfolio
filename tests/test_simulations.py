@@ -3,14 +3,26 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from projects.energy_efficient_appliance_monitoring.simulation.energy_monitor import (
-    Reading, active_power_w, energy_kwh,
-)
-from projects.motor_health_monitoring.simulation.motor_monitor import Sample as MotorSample, assess
-from projects.automotive_embedded_diagnostics.simulation.vehicle_diagnostics import (
-    Sample as VehicleSample, diagnose,
-)
-from projects.smart_microgrid_monitoring.simulation.microgrid_sim import Step, simulate
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def load_module(name, relative_path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / relative_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+energy = load_module("energy_monitor", "projects/energy-efficient-appliance-monitoring/simulation/energy_monitor.py")
+motor = load_module("motor_monitor", "projects/motor-health-monitoring/simulation/motor_monitor.py")
+vehicle = load_module("vehicle_diagnostics", "projects/automotive-embedded-diagnostics/simulation/vehicle_diagnostics.py")
+microgrid = load_module("microgrid_sim", "projects/smart-microgrid-monitoring/simulation/microgrid_sim.py")
+
+Reading, active_power_w, energy_kwh = energy.Reading, energy.active_power_w, energy.energy_kwh
+MotorSample, assess = motor.Sample, motor.assess
+VehicleSample, diagnose = vehicle.Sample, vehicle.diagnose
+Step, simulate = microgrid.Step, microgrid.simulate
 
 
 class EnergyMonitorTests(unittest.TestCase):
