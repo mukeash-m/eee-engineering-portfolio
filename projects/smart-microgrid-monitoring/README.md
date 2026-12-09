@@ -46,6 +46,29 @@ The project now emphasises the analytics layer of a microgrid, following the end
 
 **Engineering details to develop:** unit consistency, interval alignment, conversion-loss assumptions, SOC bounds, communication-loss handling and advisory charge/load-priority recommendations. Any real battery or inverter actuation requires a separate engineered control and protection design and is not part of this simulation.
 
+## Reference-based design enhancements
+
+This project adapts the energy-flow and dashboard orientation of Rahul G's **TEVRON Microgrid Analytics** project. The focus is on presenting PV generation, storage and load data together, calculating energy balance and surfacing useful operating indicators—not copying a separate product or claiming a grid-connected deployment.
+
+### Functional modules
+1. **PV monitoring:** acquire PV inverter output power and interval energy.
+2. **Battery monitoring:** read state of charge and permitted operating limits from documented BMS telemetry.
+3. **Load monitoring:** acquire load demand and, where metered, grid import/export.
+4. **Data gateway:** timestamp, validate and align readings from different devices; Modbus RTU/TCP is a candidate interface where supported.
+5. **Energy analytics:** calculate interval surplus/deficit, energy totals, battery SOC bounds and simple estimated autonomy indicators.
+6. **Dashboard:** display PV generation, load demand, battery SOC, energy balance and historical daily profiles.
+7. **Advisory layer:** show suggested charging or load-priority actions; no physical control command is issued.
+
+### Example calculations and dashboard indicators
+- Net interval balance = PV energy − load energy (before explicitly modelled losses).
+- Battery SOC operating-window warning.
+- PV-to-load contribution and surplus/deficit trend.
+- Daily generation, consumption and battery trend summaries.
+- Missing telemetry and communication status.
+
+### Development and verification sequence
+Synthetic time-series generation → hand-checked energy-balance tests → SOC boundary tests → dashboard visualisation → compare against a trusted simulation or measured dataset. Converter dynamics, AC power flow, protection coordination and live battery control are outside current scope.
+
 ## Repository resources
 - [Architecture](docs/architecture.md) · [Conceptual interface diagram](docs/wiring-block-diagram.md) · [Python starter simulation](simulation/microgrid_sim.py)
 
