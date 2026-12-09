@@ -22,11 +22,11 @@ flowchart TB
 ```
 
 ## Functional layers
-- Measurement: PV, load and bus quantities from rated meters.
-- Battery data: documented BMS telemetry; never bypass the BMS.
-- Gateway: timestamp, validate and aggregate readings.
-- Energy management: calculate interval surplus/deficit and monitor SOC bounds.
-- Visualisation: generation, demand, SOC and energy-flow history.
-- Supervision: advisory until a separate control/protection design is engineered.
+- **Measurement:** PV, load and bus quantities from rated meters.
+- **Battery data:** documented BMS telemetry; never bypass the BMS.
+- **Gateway:** timestamp, validate and aggregate readings.
+- **Energy management:** calculate interval surplus/deficit and monitor SOC bounds.
+- **Visualisation:** generation, demand, SOC and energy-flow history.
+- **Supervision:** advisory until a separate control/protection design is engineered.
 
 The current simulation omits converter dynamics, AC power flow, battery electrochemistry, protection coordination, islanding, synchronisation and grid-code requirements. Define system ratings, interfaces, battery limits and standards before detailed design. Real AC/DC systems require qualified engineering design, isolation and protection.
