@@ -17,7 +17,7 @@ Final-year Electrical and Electronics Engineering undergraduate at SASTRA Deemed
 | Engineering tools | MATLAB, Simulink, AutoCAD |
 | EEE fundamentals | Power systems, electrical machines, control systems, power electronics, digital electronics |
 
-## Selected projects
+## Interactive project lab\n\n**[Launch the interactive EEE project dashboard](dashboard.html)** — browser-based inputs, calculations, abnormal-condition scenarios and JSON export for all four educational simulations. It uses manual/synthetic values only and does not connect to physical hardware.\n\n## Selected projects
 
 ### Energy & electrical systems
 
@@ -62,7 +62,7 @@ projects/
     └── simulation/vehicle_diagnostics.py
 ```
 
-## Run the starter simulations
+## Run the starter simulations and tests
 
 Requires Python 3.9 or newer. No third-party packages are needed.
 
@@ -73,7 +73,7 @@ python projects/smart-microgrid-monitoring/simulation/microgrid_sim.py
 python projects/automotive-embedded-diagnostics/simulation/vehicle_diagnostics.py
 ```
 
-## Project status and safety
+Run the automated test suite from the repository root:\n\n```bash\npython -m unittest discover -s tests -v\n```\n\nGitHub Actions runs these tests on pushes and pull requests to `main`.\n\n## Project status and safety
 
 The repository contains documentation and software-only starter simulations using synthetic example inputs. It does **not** claim completed hardware prototypes, real sensor integration, vehicle integration, mains wiring, field testing, measured performance, trained ML models or validated diagnostic accuracy. Example values and thresholds are illustrative.
 
