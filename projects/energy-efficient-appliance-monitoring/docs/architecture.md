@@ -7,20 +7,20 @@ flowchart LR
  A[Appliance circuit] --> B[Certified isolated energy meter]
  B -->|Documented low-voltage output| C[ESP32 / Arduino-class MCU]
  C --> D[Embedded C/C++ acquisition firmware]
- D --> E[Validation, timestamp, power and energy calculation]
+ D --> E[Validation, timestamps, power and energy calculation]
  E --> F[Wi-Fi: MQTT / HTTPS proposed]
- F --> G[Python API / data store proposed]
+ F --> G[Python API and data store proposed]
  G --> H[Dashboard: live values and trends]
  G --> I[Usage analysis]
  I --> J[Future ML only after labelled data exists]
 ```
 
 ## Functional layers
-- Measurement: rated meter with documented isolated interface.
-- Firmware: acquire, validate, timestamp and package readings.
-- Communication: transfer records to the application layer.
-- Application: store readings and display appliance-level summaries.
-- Analytics: establish statistical baselines before any ML experiment.
+- **Measurement:** rated meter with documented isolated interface.
+- **Firmware:** acquire, validate, timestamp and package readings.
+- **Communication:** transfer records to the application layer.
+- **Application:** store readings and display appliance-level summaries.
+- **Analytics:** establish statistical baselines before any ML experiment.
 
 ## Example telemetry schema
 ```json
