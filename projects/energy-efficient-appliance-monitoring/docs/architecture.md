@@ -1,18 +1,31 @@
-# System architecture
+# System architecture — appliance energy monitoring
 
 Conceptual architecture only; hardware has not been selected or validated.
 
 ```mermaid
 flowchart LR
- A[Appliance] --> B[Certified isolated energy meter]
- B --> C[Controller / acquisition]
- C --> D[Wi-Fi or other link]
- D --> E[Data store]
- E --> F[Usage analysis]
- F --> G[Dashboard]
- F --> H[Future ML experiments]
+ A[Appliance circuit] --> B[Certified isolated energy meter]
+ B -->|Documented low-voltage output| C[ESP32 / Arduino-class MCU]
+ C --> D[Embedded C/C++ acquisition firmware]
+ D --> E[Validation, timestamp, power and energy calculation]
+ E --> F[Wi-Fi: MQTT / HTTPS proposed]
+ F --> G[Python API / data store proposed]
+ G --> H[Dashboard: live values and trends]
+ G --> I[Usage analysis]
+ I --> J[Future ML only after labelled data exists]
 ```
 
-The controller reads documented isolated low-voltage outputs. Timestamped readings are stored and summarised. ML work requires a representative, labelled dataset; no trained model is included.
+## Functional layers
+- Measurement: rated meter with documented isolated interface.
+- Firmware: acquire, validate, timestamp and package readings.
+- Communication: transfer records to the application layer.
+- Application: store readings and display appliance-level summaries.
+- Analytics: establish statistical baselines before any ML experiment.
 
-Open decisions: meter and controller models, protocol, sampling interval, calibration, backend, and dashboard.
+## Example telemetry schema
+```json
+{"device_id":"appliance_01","timestamp":"2026-01-01T10:00:00Z","voltage_v":230.0,"current_a":0.42,"power_factor":0.92,"active_power_w":88.9,"energy_wh":12.4}
+```
+Illustrative schema only, not measured data.
+
+Open decisions: meter accuracy/interface, isolation, MCU, sampling interval, protocol, backend, authentication, dashboard and calibration. Never connect mains directly to an MCU or breadboard.
