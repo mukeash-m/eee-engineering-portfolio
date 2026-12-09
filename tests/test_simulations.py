@@ -33,7 +33,7 @@ class EnergyMonitorTests(unittest.TestCase):
 
     def test_energy_uses_each_reading_duration(self):
         readings = [Reading(230, 2, 1, 1), Reading(230, 1, 1, 0.5)]
-        self.assertAlmostEqual(energy_kwh(readings), 0.345)
+        self.assertAlmostEqual(energy_kwh(readings), 0.575)
 
     def test_invalid_power_factor_rejected(self):
         with self.assertRaises(ValueError):
